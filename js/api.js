@@ -1,12 +1,27 @@
 const API_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbxdqtsSPOlFSCEsfJPWNHqkxN9sTCkiK3E2qsFdZcVHqfzAdsiZcneLtcAC1HuaxlDB7g/exec';
 
-const CACHE_KEY = 'catalog_cache_v3';
-const CACHE_TTL = 10 * 60 * 1000;
+const DATA_FILE = 'products.json';
+
+const CACHE_KEY = 'catalog_cache_v4';
+const CACHE_TTL = 4 * 60 * 60 * 1000;
 
 async function fetchProducts({ force = false } = {}) {
   const cached = loadCache();
   if (cached && !force) return cached;
+
+  const products = await loadProducts();
+  saveCache(products);
+  return products;
+}
+
+async function loadProducts() {
+  try {
+    const response = await fetch(DATA_FILE, { cache: 'no-store' });
+    if (!response.ok) throw new Error('data_http_' + response.status);
+    const data = await response.json();
+    if (Array.isArray(data)) return data.map(normalizeProduct);
+  } catch {}
 
   const response = await fetch(API_ENDPOINT);
   if (!response.ok) {
@@ -18,9 +33,7 @@ async function fetchProducts({ force = false } = {}) {
     throw new Error('api_bad_format');
   }
 
-  const products = data.map(normalizeProduct);
-  saveCache(products);
-  return products;
+  return data.map(normalizeProduct);
 }
 
 async function getProductByTitle(title) {
@@ -41,7 +54,7 @@ function normalizeProduct(raw) {
 
 function loadCache() {
   try {
-    const entry = JSON.parse(sessionStorage.getItem(CACHE_KEY));
+    const entry = JSON.parse(localStorage.getItem(CACHE_KEY));
     if (!entry || !Array.isArray(entry.data)) return null;
     if (Date.now() - entry.timestamp > CACHE_TTL) return null;
     return entry.data;
@@ -51,7 +64,7 @@ function loadCache() {
 
 function saveCache(products) {
   try {
-    sessionStorage.setItem(
+    localStorage.setItem(
       CACHE_KEY,
       JSON.stringify({ data: products, timestamp: Date.now() })
     );

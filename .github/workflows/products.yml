@@ -1,0 +1,37 @@
+name: Update products data
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch products from Google Sheets API
+        run: |
+          curl -sL "https://script.google.com/macros/s/AKfycbxdqtsSPOlFSCEsfJPWNHqkxN9sTCkiK3E2qsFdZcVHqfzAdsiZcneLtcAC1HuaxlDB7g/exec" -o products.json
+
+      - name: Validate response is a JSON array
+        run: |
+          python -c "import json; data = json.load(open('products.json')); assert isinstance(data, list), 'response is not a list'"
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add products.json
+          if git diff --cached --quiet; then
+            echo "No changes to products.json"
+          else
+            git commit -m "chore: refresh products data"
+            git push origin main
+          fi

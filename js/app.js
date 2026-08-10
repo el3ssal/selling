@@ -43,7 +43,8 @@
   async function loadProducts() {
     setView('loading');
     try {
-      state.products = await fetchProducts({ force: true });
+      const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+      state.products = await fetchProducts({ force: isReload });
       renderCategories();
       render();
     } catch (error) {
@@ -137,10 +138,10 @@
       '<span class="chip pointer-events-none">' +
       escapeHtml(product.category || 'Uncategorized') +
       '</span>' +
-      '<h2 class="mt-3 font-display text-lg font-semibold leading-snug">' +
+      '<h2 class="text-rtl mt-3 font-display text-lg font-semibold leading-snug">' +
       escapeHtml(product.title) +
       '</h2>' +
-      '<p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">' +
+      '<p class="text-rtl mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">' +
       escapeHtml(product.short_description) +
       '</p>' +
       '<div class="mt-4 flex items-center justify-between">' +

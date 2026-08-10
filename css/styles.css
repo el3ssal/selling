@@ -1,3 +1,8 @@
+.text-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
 :root {
   --bg: #faf9f6;
   --surface: #ffffff;
