@@ -1,7 +1,7 @@
 const API_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbxdqtsSPOlFSCEsfJPWNHqkxN9sTCkiK3E2qsFdZcVHqfzAdsiZcneLtcAC1HuaxlDB7g/exec';
 
-const CACHE_KEY = 'catalog_cache_v2';
+const CACHE_KEY = 'catalog_cache_v3';
 const CACHE_TTL = 10 * 60 * 1000;
 
 async function fetchProducts({ force = false } = {}) {
@@ -18,7 +18,7 @@ async function fetchProducts({ force = false } = {}) {
     throw new Error('api_bad_format');
   }
 
-  const products = data.map(normalizeProduct).filter((product) => product.is_available);
+  const products = data.map(normalizeProduct);
   saveCache(products);
   return products;
 }
@@ -36,14 +36,7 @@ function normalizeProduct(raw) {
     full_description: String(raw.full_description ?? '').trim(),
     price: String(raw.price ?? '').trim(),
     image_url: String(raw.image_url ?? '').trim(),
-    is_available: toBoolean(raw.is_available),
   };
-}
-
-function toBoolean(value) {
-  if (typeof value === 'boolean') return value;
-  if (typeof value === 'number') return value === 1;
-  return String(value ?? '').trim().toUpperCase() === 'TRUE';
 }
 
 function loadCache() {

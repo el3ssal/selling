@@ -16,8 +16,7 @@ function doGet(e) {
           product[header] = row[index];
         });
         return normalizeProduct_(product);
-      })
-      .filter((product) => product.is_available === true);
+      });
 
     return jsonResponse_(products);
   } catch (err) {
@@ -41,14 +40,7 @@ function normalizeProduct_(raw) {
     full_description: String(raw.full_description !== undefined ? raw.full_description : '').trim(),
     price: String(raw.price !== undefined ? raw.price : '').trim(),
     image_url: String(raw.image_url !== undefined ? raw.image_url : '').trim(),
-    is_available: toBoolean_(raw.is_available),
   };
-}
-
-function toBoolean_(value) {
-  if (value === true || value === 1 || value === '1') return true;
-  if (value === false || value === 0 || value === '0') return false;
-  return String(value === undefined ? '' : value).trim().toUpperCase() === 'TRUE';
 }
 
 function jsonResponse_(payload) {

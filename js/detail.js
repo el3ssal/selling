@@ -15,7 +15,6 @@
     category: document.getElementById('product-category'),
     title: document.getElementById('product-title'),
     price: document.getElementById('product-price'),
-    availability: document.getElementById('product-availability'),
     description: document.getElementById('product-description'),
     breadcrumbCategory: document.getElementById('breadcrumb-category'),
     breadcrumbTitle: document.getElementById('breadcrumb-title'),
@@ -64,10 +63,6 @@
     els.category.textContent = product.category || 'Uncategorized';
     els.title.textContent = product.title;
     els.price.textContent = product.price || '—';
-
-    els.availability.textContent = product.is_available ? 'Available' : 'Out of stock';
-    els.availability.classList.toggle('badge-in', product.is_available);
-    els.availability.classList.toggle('badge-out', !product.is_available);
 
     els.description.textContent = product.full_description || 'No description provided.';
 
