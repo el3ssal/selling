@@ -62,7 +62,7 @@
 
     els.category.textContent = product.category || 'Uncategorized';
     els.title.textContent = product.title;
-    els.price.textContent = product.price || '—';
+    els.price.textContent = product.price ? product.price + ' جنيه' : '—';
 
     els.description.textContent = product.full_description || 'No description provided.';
 

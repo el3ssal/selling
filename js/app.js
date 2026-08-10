@@ -117,7 +117,7 @@
 
   function productCard(product) {
     const imageSrc = product.image_url ? escapeHtml(product.image_url) : PLACEHOLDER_IMG;
-    const price = product.price || '—';
+    const price = product.price ? product.price + ' جنيه' : '—';
     const href = 'product.html?title=' + encodeURIComponent(product.title);
 
     return (
