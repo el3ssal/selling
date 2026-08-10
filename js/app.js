@@ -109,7 +109,7 @@
       els.emptyTitle.textContent = hasAny ? 'No matches' : 'The catalog is empty';
       els.emptyText.textContent = hasAny
         ? 'Try a different search term or category.'
-        : 'Add product rows to the Google Sheet, then reload this page.';
+        : 'Add product rows to the sheet, then reload this page.';
     }
 
     els.grid.innerHTML = items.map(productCard).join('');
@@ -118,7 +118,7 @@
   function productCard(product) {
     const imageSrc = product.image_url ? escapeHtml(product.image_url) : PLACEHOLDER_IMG;
     const price = product.price || '—';
-    const href = 'product.html?id=' + encodeURIComponent(product.id);
+    const href = 'product.html?title=' + encodeURIComponent(product.title);
 
     return (
       '<a href="' +

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STORE — Catalog</title>
-  <meta name="description" content="Browse the catalog. Products are pulled live from our Google Sheet." />
+  <title>MY STORE — Catalog</title>
+  <meta name="description" content="Browse the catalog and explore available products." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -29,7 +29,7 @@
 <body class="flex min-h-screen flex-col bg-cream font-body text-ink antialiased">
   <header class="border-b border-line bg-cream/90 backdrop-blur">
     <div class="mx-auto flex max-w-7xl items-center gap-6 px-6 py-6">
-      <a href="index.html" class="font-display text-2xl font-bold uppercase tracking-[0.12em]">Store</a>
+      <a href="index.html" class="font-display text-2xl font-bold uppercase tracking-[0.12em]">MY STORE</a>
       <div class="relative ml-auto w-full max-w-xs">
         <svg
           class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
@@ -63,7 +63,6 @@
 
   <main class="mx-auto w-full max-w-7xl flex-1 px-6 py-10">
     <h1 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">Catalog</h1>
-    <p class="mt-2 max-w-md text-sm text-muted">Every product below is pulled live from our Google Sheet.</p>
 
     <div id="error-banner" class="mt-8 rounded-2xl border border-line bg-surface p-6 text-center" hidden>
       <h2 class="font-display text-lg font-semibold">Couldn't load the catalog</h2>
@@ -167,7 +166,7 @@
         <path d="M12 13v8" />
       </svg>
       <h2 id="empty-title" class="mt-4 font-display text-xl font-semibold">The catalog is empty</h2>
-      <p id="empty-text" class="mt-1 text-sm text-muted">Add product rows to the Google Sheet, then reload this page.</p>
+      <p id="empty-text" class="mt-1 text-sm text-muted">Add product rows to the sheet, then reload this page.</p>
     </div>
 
     <div id="product-grid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
@@ -177,8 +176,7 @@
     <div
       class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 text-xs uppercase tracking-[0.12em] text-muted"
     >
-      <span class="font-display font-semibold">Store</span>
-      <span>Powered by Google Sheets</span>
+      <span class="font-display font-semibold">MY STORE</span>
     </div>
   </footer>
 

@@ -21,14 +21,14 @@
     breadcrumbTitle: document.getElementById('breadcrumb-title'),
   };
 
-  const id = new URLSearchParams(location.search).get('id');
+  const title = new URLSearchParams(location.search).get('title');
 
   init();
 
   async function init() {
     els.retryBtn.addEventListener('click', loadProduct);
 
-    if (!id) {
+    if (!title) {
       setView('not-found');
       return;
     }
@@ -39,7 +39,7 @@
   async function loadProduct() {
     setView('loading');
     try {
-      const product = await getProductById(id);
+      const product = await getProductByTitle(title);
       if (!product) {
         setView('not-found');
         return;
@@ -52,7 +52,7 @@
 
   function render(product) {
     setView('content');
-    document.title = product.title + ' — Store';
+    document.title = product.title + ' — MY STORE';
 
     els.image.src = product.image_url || PLACEHOLDER_IMG;
     els.image.onerror = () => {

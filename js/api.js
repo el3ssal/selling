@@ -1,7 +1,7 @@
 const API_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbxdqtsSPOlFSCEsfJPWNHqkxN9sTCkiK3E2qsFdZcVHqfzAdsiZcneLtcAC1HuaxlDB7g/exec';
 
-const CACHE_KEY = 'catalog_cache_v1';
+const CACHE_KEY = 'catalog_cache_v2';
 const CACHE_TTL = 10 * 60 * 1000;
 
 async function fetchProducts({ force = false } = {}) {
@@ -18,19 +18,18 @@ async function fetchProducts({ force = false } = {}) {
     throw new Error('api_bad_format');
   }
 
-  const products = data.map(normalizeProduct);
+  const products = data.map(normalizeProduct).filter((product) => product.is_available);
   saveCache(products);
   return products;
 }
 
-async function getProductById(id) {
+async function getProductByTitle(title) {
   const products = await fetchProducts();
-  return products.find((product) => String(product.id) === String(id)) || null;
+  return products.find((product) => product.title === String(title)) || null;
 }
 
 function normalizeProduct(raw) {
   return {
-    id: String(raw.id ?? '').trim(),
     title: String(raw.title ?? '').trim(),
     category: String(raw.category ?? '').trim(),
     short_description: String(raw.short_description ?? '').trim(),

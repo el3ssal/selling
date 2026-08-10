@@ -16,14 +16,10 @@ function doGet(e) {
           product[header] = row[index];
         });
         return normalizeProduct_(product);
-      });
+      })
+      .filter((product) => product.is_available === true);
 
-    const idFilter = e && e.parameter && e.parameter.id;
-    const result = idFilter
-      ? products.filter((p) => String(p.id) === String(idFilter))
-      : products;
-
-    return jsonResponse_(result);
+    return jsonResponse_(products);
   } catch (err) {
     return ContentService
       .createTextOutput(JSON.stringify({ error: String(err) }))
@@ -39,7 +35,6 @@ function getSheet_() {
 
 function normalizeProduct_(raw) {
   return {
-    id: String(raw.id !== undefined ? raw.id : '').trim(),
     title: String(raw.title !== undefined ? raw.title : '').trim(),
     category: String(raw.category !== undefined ? raw.category : '').trim(),
     short_description: String(raw.short_description !== undefined ? raw.short_description : '').trim(),
