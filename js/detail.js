@@ -15,6 +15,8 @@
     category: document.getElementById('product-category'),
     title: document.getElementById('product-title'),
     price: document.getElementById('product-price'),
+    priceAmount: document.getElementById('product-price-amount'),
+    priceCurrency: document.getElementById('product-price-currency'),
     description: document.getElementById('product-description'),
     breadcrumbCategory: document.getElementById('breadcrumb-category'),
     breadcrumbTitle: document.getElementById('breadcrumb-title'),
@@ -62,7 +64,13 @@
 
     els.category.textContent = product.category || 'Uncategorized';
     els.title.textContent = product.title;
-    els.price.textContent = product.price ? product.price + ' جنيه' : '—';
+    if (product.price) {
+      els.priceAmount.textContent = product.price;
+      els.priceCurrency.hidden = false;
+    } else {
+      els.priceAmount.textContent = '—';
+      els.priceCurrency.hidden = true;
+    }
 
     els.description.textContent = product.full_description || 'No description provided.';
 
