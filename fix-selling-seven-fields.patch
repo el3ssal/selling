@@ -1,0 +1,60 @@
+diff --git a/README.md b/README.md
+index 709e2db..9631c0f 100644
+--- a/README.md
++++ b/README.md
+@@ -20,7 +20,7 @@ Live demo / التجربة الحية: https://el3ssal.github.io/selling/
+ 
+ ## Sheet contract / عقد الشيت
+ 
+-Create a sheet tab named exactly `products` with this header row (order can vary; extra columns are ignored — only these six fields are ever returned):
++Create a sheet tab named exactly `products` with this header row (order can vary; extra columns are ignored — only these seven fields are ever returned):
+ 
+ | Column | Meaning |
+ |---|---|
+@@ -35,7 +35,7 @@ Create a sheet tab named exactly `products` with this header row (order can vary
+ 
+ 1. Copy the sheet structure above into your own Google Sheet.
+ 2. Extensions → Apps Script: paste [`google-script.gs`](google-script.gs), deploy as a Web App (execute as: you; access: anyone), copy the `/exec` URL. **Redeploy a new version after every script edit.**
+-3. Put that URL in `API_ENDPOINT` and your number in `WHATSAPP_NUMBER` in [`docs/js/api.js`](docs/js/api.js).
++3. Put that URL in `API_ENDPOINT` in [`docs/js/api.js`](docs/js/api.js), and replace the demo placeholder number `201000000000` with your own number: `WHATSAPP_NUMBER` in `docs/js/api.js` plus the footer call/WhatsApp links in `docs/index.html` and `docs/product.html` (shown as `01000000000`). The placeholder is not a real number — orders will not reach anyone until you replace it.
+ 4. Publish `docs/` (GitHub Pages: branch `main`, folder `/docs`) or serve it with any static host: `python3 -m http.server -d docs`.
+ 5. More detail: [`documentation/sheet-contract.md`](documentation/sheet-contract.md).
+ 
+diff --git a/SECURITY.md b/SECURITY.md
+index 0df83e6..52f812a 100644
+--- a/SECURITY.md
++++ b/SECURITY.md
+@@ -8,7 +8,7 @@ product/customer data in a report.
+ 
+ ## Scope notes
+ - This is a demo catalog template. The Apps Script endpoint is public and
+-  read-only by design and returns only six whitelisted product fields.
++  read-only by design and returns only seven whitelisted product fields.
+ - Product images are hotlinked `https://` URLs from the sheet; their hosts
+   can see visitor IP addresses.
+ - Only the latest `main` is supported.
+diff --git a/documentation/sheet-contract.md b/documentation/sheet-contract.md
+index 35be762..a274c88 100644
+--- a/documentation/sheet-contract.md
++++ b/documentation/sheet-contract.md
+@@ -9,14 +9,17 @@
+ 
+ ## Endpoint
+ - `google-script.gs` exposes a read-only `doGet` returning a JSON array of
+-  objects with only the six whitelisted fields, cached 60 s in CacheService.
++  objects with only the seven whitelisted fields, cached 60 s in CacheService.
+ - Errors return a generic `{"error":"unavailable"}` — no internal details.
+ - Deploy: Web App, execute as owner, access "anyone". After **every** script
+   edit, deploy a **new version**; editing alone does not update the live URL.
+ - Verify from a signed-out browser that the `/exec` URL returns the demo rows.
+ 
+ ## Client
+-- `docs/js/api.js`: `API_ENDPOINT` (the `/exec` URL), `WHATSAPP_NUMBER`,
+-  12 s fetch timeout, 15-minute localStorage cache (retry bypasses it).
++- `docs/js/api.js`: `API_ENDPOINT` (the `/exec` URL), `WHATSAPP_NUMBER`
++  (demo placeholder `201000000000` — replace it, and the matching footer
++  call/WhatsApp links in `docs/index.html`/`docs/product.html`, with your
++  own number), 12 s fetch timeout, 15-minute localStorage cache (retry
++  bypasses it).
+ - There is deliberately no static `products.json`: an empty file once masked
+   the live endpoint (F-01) and left the catalog empty.
