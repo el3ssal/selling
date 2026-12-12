@@ -10,7 +10,7 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 
 for (const p of ['docs/index.html','docs/product.html','docs/css/styles.css','docs/js/i18n.js',
   'docs/js/api.js','docs/js/app.js','docs/js/detail.js','docs/manifest.webmanifest','docs/icon.png',
-  'docs/.nojekyll','docs/robots.txt','docs/sitemap.xml','README.md','LICENSE-MIT','LICENSE-APACHE',
+  'docs/sw.js','docs/fonts/cairo-400-arabic.woff2','docs/fonts/cairo-400-latin.woff2','docs/.nojekyll','docs/robots.txt','docs/sitemap.xml','README.md','LICENSE-MIT','LICENSE-APACHE',
   'SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md','CHANGELOG.md',
   '.github/dependabot.yml','.github/workflows/ci.yml','documentation/sheet-contract.md',
   'documentation/demo-rows.tsv','google-script.gs'])
@@ -40,6 +40,12 @@ for (const p of ['docs/index.html', 'docs/product.html', 'docs/js/api.js']) {
     if (m[0] !== '201000000000' && m[0] !== '01000000000')
       fail(p + ' contains a non-placeholder phone number (demo must use 201000000000)');
 }
+// SEL-54: shared head/footer fragments must not drift between the two pages.
+const pages = ['docs/index.html', 'docs/product.html'].map(read);
+for (const needle of ['Content-Security-Policy', 'theme-color', 'manifest.webmanifest', 'icon.png'])
+  if (pages.some((h) => !h.includes(needle))) fail('head fragment drift: ' + needle);
+const footerOf = (h) => (h.match(/<footer[\s\S]*?<\/footer>/) || [''])[0].replace(/wrap(-narrow)?/g, 'wrap').replace(/\s+/g, ' ');
+if (footerOf(pages[0]) !== footerOf(pages[1])) fail('footer drift between index.html and product.html');
 const api = read('docs/js/api.js');
 for (const needle of ['AbortController','safeImageUrl',"parsed.protocol === 'https:'",'escapeHtml','whatsappOrderUrl','CACHE_TTL',
   'normalizeProducts','findProduct','getProductById',"'product.html?' + query"])

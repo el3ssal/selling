@@ -60,3 +60,8 @@ function initLangToggle(onChange) {
     if (onChange) onChange();
   });
 }
+
+// SEL-29: register the service worker on both pages (i18n.js loads on both).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
