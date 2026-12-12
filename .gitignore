@@ -17,3 +17,10 @@ secrets/
 __pycache__/
 *.pyc
 node_modules/
+.clasprc.json
+.clasp.json
+.envrc
+*.log
+Thumbs.db
+.vscode/
+.idea/
