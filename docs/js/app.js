@@ -98,7 +98,7 @@
     const price = product.price ? escapeHtml(product.price) + ' ' + escapeHtml(t('currency')) : '—';
     return '<article class="card">' +
       '<a class="card-img" href="' + href + '" tabindex="-1" aria-hidden="true">' +
-      '<img src="' + escapeHtml(product.image_url || PLACEHOLDER_IMG) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="1"></a>' +
+      '<img src="' + escapeHtml(product.image_url || PLACEHOLDER_IMG) + '" alt="' + escapeHtml(product.title) + '" loading="lazy" referrerpolicy="no-referrer" data-fallback="1"></a>' +
       '<div class="card-body">' +
       '<span class="chip cat-tag" dir="auto">' + escapeHtml(product.category || t('uncategorized')) + '</span>' +
       '<h2 dir="auto"><a href="' + href + '">' + escapeHtml(product.title) + '</a></h2>' +
