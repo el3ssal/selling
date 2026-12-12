@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.svg" alt="Selling template icon" width="96" height="96"></p>
+
 # MY STORE — Demo Catalog Template / قالب كتالوج تجريبي
 
 [![CI](https://github.com/el3ssal/selling/actions/workflows/ci.yml/badge.svg)](https://github.com/el3ssal/selling/actions/workflows/ci.yml)
