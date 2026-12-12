@@ -1,7 +1,9 @@
 {
-  "name": "MY STORE",
+  "name": "MY STORE — Demo catalog template / قالب كتالوج تجريبي",
   "short_name": "MY STORE",
-  "description": "MY STORE catalog",
+  "description": "Demo Arabic/English product catalog template powered by Google Sheets and Apps Script.",
+  "lang": "ar",
+  "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

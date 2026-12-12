@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a problem with the catalog template code
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a demo template — please do not include real product/customer
+        data, and do not report security issues here (use private reporting).
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: Steps to reproduce, expected vs actual }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Page / browser, placeholder: "index.html, Chrome on Android" }

@@ -1,50 +1,57 @@
+/**
+ * Read-only product feed for the demo catalog template.
+ * Reads the "products" sheet and returns a whitelisted JSON array.
+ * Deploy as a Web App (execute as owner, access: anyone) and put the
+ * /exec URL in docs/js/api.js (API_ENDPOINT). Redeploy a NEW version
+ * after every edit here, or the live endpoint keeps serving old code.
+ */
+var CACHE_SECONDS = 60;
+
 function doGet(e) {
   try {
-    const sheet = getSheet_();
-    const values = sheet.getDataRange().getValues();
-    if (values.length < 2) {
-      return jsonResponse_([]);
-    }
+    var cache = CacheService.getScriptCache();
+    var cached = cache.get('products_json');
+    if (cached) return jsonResponse_(cached);
 
-    const headers = values[0].map((h) => String(h).trim().toLowerCase());
-    const products = values
-      .slice(1)
-      .filter((row) => row.some((cell) => String(cell).trim() !== ''))
-      .map((row) => {
-        const product = {};
-        headers.forEach((header, index) => {
-          product[header] = row[index];
-        });
-        return normalizeProduct_(product);
-      });
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('products');
+    if (!sheet) return jsonResponse_(JSON.stringify([])); // never fall back to another sheet
 
-    return jsonResponse_(products);
+    var values = sheet.getDataRange().getValues();
+    if (values.length < 2) return jsonResponse_(JSON.stringify([]));
+
+    var headers = values[0].map(function (h) { return String(h).trim().toLowerCase(); });
+    var products = values.slice(1)
+      .filter(function (row) { return row.some(function (c) { return String(c).trim() !== ''; }); })
+      .map(function (row) {
+        var raw = {};
+        headers.forEach(function (header, i) { raw[header] = row[i]; });
+        return normalizeProduct_(raw);
+      })
+      .filter(function (p) { return p.title !== ''; });
+
+    var body = JSON.stringify(products);
+    try { cache.put('products_json', body, CACHE_SECONDS); } catch (err) {}
+    return jsonResponse_(body);
   } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ error: String(err) }))
-      .setMimeType(ContentService.MimeType.JSON);
+    // Generic error only: never leak internal messages to visitors.
+    return jsonResponse_(JSON.stringify({ error: 'unavailable' }));
   }
 }
 
-function getSheet_() {
-  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-  const named = spreadsheet.getSheetByName('products');
-  return named || spreadsheet.getSheets()[0];
-}
-
 function normalizeProduct_(raw) {
+  function field(name) { return String(raw[name] !== undefined ? raw[name] : '').trim(); }
+  var image = field('image_url');
+  if (image && image.indexOf('https://') !== 0) image = ''; // https images only
   return {
-    title: String(raw.title !== undefined ? raw.title : '').trim(),
-    category: String(raw.category !== undefined ? raw.category : '').trim(),
-    short_description: String(raw.short_description !== undefined ? raw.short_description : '').trim(),
-    full_description: String(raw.full_description !== undefined ? raw.full_description : '').trim(),
-    price: String(raw.price !== undefined ? raw.price : '').trim(),
-    image_url: String(raw.image_url !== undefined ? raw.image_url : '').trim(),
+    title: field('title'),
+    category: field('category'),
+    short_description: field('short_description'),
+    full_description: field('full_description'),
+    price: field('price'),
+    image_url: image
   };
 }
 
-function jsonResponse_(payload) {
-  return ContentService
-    .createTextOutput(JSON.stringify(payload))
-    .setMimeType(ContentService.MimeType.JSON);
+function jsonResponse_(body) {
+  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
 }

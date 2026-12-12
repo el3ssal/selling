@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://el3ssal.github.io/selling/sitemap.xml
