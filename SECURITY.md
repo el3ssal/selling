@@ -8,7 +8,7 @@ product/customer data in a report.
 
 ## Scope notes
 - This is a demo catalog template. The Apps Script endpoint is public and
-  read-only by design and returns only six whitelisted product fields.
+  read-only by design and returns only seven whitelisted product fields.
 - Product images are hotlinked `https://` URLs from the sheet; their hosts
   can see visitor IP addresses.
 - Only the latest `main` is supported.
