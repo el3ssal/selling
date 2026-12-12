@@ -4,7 +4,7 @@
    this fallback forever, so the static file is gone and the endpoint is primary. */
 const API_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbxdqtsSPOlFSCEsfJPWNHqkxN9sTCkiK3E2qsFdZcVHqfzAdsiZcneLtcAC1HuaxlDB7g/exec';
-const WHATSAPP_NUMBER = '201129305366'; // demo/template number shown in the footer
+const WHATSAPP_NUMBER = '201000000000'; // DEMO placeholder only — replace with your own number (international format, no +) when using this template
 const CACHE_KEY = 'catalog_cache_v5';
 const CACHE_TTL = 15 * 60 * 1000; // sheet edits show within 15 minutes (was 4h)
 const FETCH_TIMEOUT_MS = 12000;

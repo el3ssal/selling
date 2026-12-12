@@ -37,7 +37,7 @@ Create a sheet tab named exactly `products` with this header row (order can vary
 
 1. Copy the sheet structure above into your own Google Sheet.
 2. Extensions → Apps Script: paste [`google-script.gs`](google-script.gs), deploy as a Web App (execute as: you; access: anyone), copy the `/exec` URL. **Redeploy a new version after every script edit.**
-3. Put that URL in `API_ENDPOINT` and your number in `WHATSAPP_NUMBER` in [`docs/js/api.js`](docs/js/api.js).
+3. Put that URL in `API_ENDPOINT` in [`docs/js/api.js`](docs/js/api.js), and replace the demo placeholder number `201000000000` with your own number: `WHATSAPP_NUMBER` in `docs/js/api.js` plus the footer call/WhatsApp links in `docs/index.html` and `docs/product.html` (shown as `01000000000`). The placeholder is not a real number — orders will not reach anyone until you replace it.
 4. Publish `docs/` (GitHub Pages: branch `main`, folder `/docs`) or serve it with any static host: `python3 -m http.server -d docs`.
 5. More detail: [`documentation/sheet-contract.md`](documentation/sheet-contract.md).
 

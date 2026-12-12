@@ -16,7 +16,10 @@
 - Verify from a signed-out browser that the `/exec` URL returns the demo rows.
 
 ## Client
-- `docs/js/api.js`: `API_ENDPOINT` (the `/exec` URL), `WHATSAPP_NUMBER`,
-  12 s fetch timeout, 15-minute localStorage cache (retry bypasses it).
+- `docs/js/api.js`: `API_ENDPOINT` (the `/exec` URL), `WHATSAPP_NUMBER`
+  (demo placeholder `201000000000` — replace it, and the matching footer
+  call/WhatsApp links in `docs/index.html`/`docs/product.html`, with your
+  own number), 12 s fetch timeout, 15-minute localStorage cache (retry
+  bypasses it).
 - There is deliberately no static `products.json`: an empty file once masked
   the live endpoint (F-01) and left the catalog empty.

@@ -32,6 +32,13 @@ for (const page of ['docs/index.html', 'docs/product.html']) {
     if (!existsSync(join(docs, ref))) fail(page + ' broken relative ref ' + m[1]);
   }
 }
+// Demo-number guard: the only phone literal allowed anywhere in the site is
+// the clearly-fake placeholder; a real number must never ship in the demo.
+for (const p of ['docs/index.html', 'docs/product.html', 'docs/js/api.js']) {
+  for (const m of read(p).matchAll(/(?<!\d)(?:201\d{9}|01\d{9})(?!\d)/g))
+    if (m[0] !== '201000000000' && m[0] !== '01000000000')
+      fail(p + ' contains a non-placeholder phone number (demo must use 201000000000)');
+}
 const api = read('docs/js/api.js');
 for (const needle of ['AbortController','safeImageUrl',"parsed.protocol === 'https:'",'escapeHtml','whatsappOrderUrl','CACHE_TTL'])
   if (!api.includes(needle)) fail('api.js missing ' + needle);
