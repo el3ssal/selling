@@ -12,7 +12,8 @@ for (const p of ['docs/index.html','docs/product.html','docs/css/styles.css','do
   'docs/js/api.js','docs/js/app.js','docs/js/detail.js','docs/manifest.webmanifest','docs/icon.png',
   'docs/.nojekyll','docs/robots.txt','docs/sitemap.xml','README.md','LICENSE-MIT','LICENSE-APACHE',
   'SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md','CHANGELOG.md',
-  '.github/dependabot.yml','.github/workflows/ci.yml','documentation/sheet-contract.md','google-script.gs'])
+  '.github/dependabot.yml','.github/workflows/ci.yml','documentation/sheet-contract.md',
+  'documentation/demo-rows.tsv','google-script.gs'])
   if (!existsSync(join(root, p))) fail('missing ' + p);
 if (existsSync(join(docs, 'products.json')) || existsSync(join(root, 'products.json')))
   fail('products.json must not exist (F-01: empty file blocks Apps Script)');
@@ -40,11 +41,21 @@ for (const p of ['docs/index.html', 'docs/product.html', 'docs/js/api.js']) {
       fail(p + ' contains a non-placeholder phone number (demo must use 201000000000)');
 }
 const api = read('docs/js/api.js');
-for (const needle of ['AbortController','safeImageUrl',"parsed.protocol === 'https:'",'escapeHtml','whatsappOrderUrl','CACHE_TTL'])
+for (const needle of ['AbortController','safeImageUrl',"parsed.protocol === 'https:'",'escapeHtml','whatsappOrderUrl','CACHE_TTL',
+  'normalizeProducts','findProduct','getProductById',"'product.html?' + query"])
   if (!api.includes(needle)) fail('api.js missing ' + needle);
+// Stable-id links: cards link by id, detail reads id (title only as legacy).
+const app = read('docs/js/app.js');
+if (!app.includes("'product.html?id=' + encodeURIComponent(product.id)"))
+  fail('app.js product links must use the stable id');
+if (app.includes('product.html?title=')) fail('app.js still links by title');
+const detail = read('docs/js/detail.js');
+if (!detail.includes("params.get('id')") || !detail.includes('getProduct({ id, title }'))
+  fail('detail.js must look up by id first, then legacy title');
 if (/fetch\([^)]*products\.json|DATA_FILE/.test(api)) fail('api.js still fetches products.json');
 const gs = read('google-script.gs');
 if (gs.includes('getSheets()[0]')) fail('google-script.gs falls back to first sheet');
+if (!gs.includes("id: field('id')")) fail('google-script.gs must whitelist the stable id field');
 if (/error:\s*String\(err\)/.test(gs)) fail('google-script.gs leaks internal errors');
 const ci = read('.github/workflows/ci.yml');
 if (!/actions\/checkout@[0-9a-f]{40}/.test(ci) || !/actions\/setup-node@[0-9a-f]{40}/.test(ci))
@@ -52,7 +63,19 @@ if (!/actions\/checkout@[0-9a-f]{40}/.test(ci) || !/actions\/setup-node@[0-9a-f]
 if (!ci.includes('contents: read')) fail('CI must be read-only');
 try { JSON.parse(read('docs/manifest.webmanifest')); } catch { fail('manifest is not valid JSON'); }
 const readme = read('README.md');
-for (const needle of ['template/demo','قالب','Google Sheet','MIT','Apache-2.0','not a live store'])
+for (const needle of ['template/demo','قالب','Google Sheet','MIT','Apache-2.0','not a live store','`id`','demo-rows.tsv'])
   if (!readme.includes(needle)) fail('README missing ' + needle);
+const contract = read('documentation/sheet-contract.md');
+for (const needle of ['`id`','demo-001','legacy'])
+  if (!contract.includes(needle)) fail('sheet-contract.md missing ' + needle);
+// Demo rows: id is the first column, demo-001..demo-008, all unique.
+const demoRows = read('documentation/demo-rows.tsv').trimEnd().split('\n')
+  .map((line) => line.split('\t'));
+if (demoRows[0][0] !== 'id' || demoRows[0][1] !== 'title')
+  fail('demo-rows.tsv header must start with id, title');
+const demoIds = demoRows.slice(1).map((row) => row[0]);
+const expectedIds = Array.from({ length: 8 }, (_, i) => 'demo-00' + (i + 1));
+if (demoIds.join(',') !== expectedIds.join(','))
+  fail('demo-rows.tsv ids must be demo-001..demo-008 in order, got ' + demoIds.join(','));
 if (failures) { console.error(failures + ' check(s) failed'); process.exit(1); }
 console.log('check_site: all checks passed');

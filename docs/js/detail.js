@@ -18,17 +18,19 @@
     breadcrumbCategory: document.getElementById('breadcrumb-category'),
     breadcrumbTitle: document.getElementById('breadcrumb-title'),
   };
-  const title = new URLSearchParams(location.search).get('title');
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');       // stable id (or legacy ?id=<index>)
+  const title = params.get('title'); // legacy links only
   let product = null;
 
   initLangToggle(() => { if (product) render(product); });
   els.retryBtn.addEventListener('click', () => loadProduct(true)); // retry bypasses cache
-  if (!title) setView('not-found'); else loadProduct(false);
+  if (!id && !title) setView('not-found'); else loadProduct(false);
 
   async function loadProduct(force) {
     setView('loading');
     try {
-      product = await getProductByTitle(title, { force });
+      product = await getProduct({ id, title }, { force });
       if (!product) { setView('not-found'); return; }
       render(product);
     } catch { setView('error'); }

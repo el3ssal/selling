@@ -94,7 +94,7 @@
   }
 
   function productCard(product) {
-    const href = 'product.html?title=' + encodeURIComponent(product.title);
+    const href = 'product.html?id=' + encodeURIComponent(product.id);
     const price = product.price ? escapeHtml(product.price) + ' ' + escapeHtml(t('currency')) : '—';
     return '<article class="card">' +
       '<a class="card-img" href="' + href + '" tabindex="-1" aria-hidden="true">' +

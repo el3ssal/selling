@@ -5,6 +5,12 @@ All notable changes to this template are documented here, following
 published yet, so there are no invented version entries.
 
 ## [Unreleased]
+### Added
+- Stable product `id` column: product links are now `product.html?id=…`
+  and survive renames/reordering. Old sheets without `id`, missing or
+  duplicate ids, and legacy `?id=<index>` / `?title=` links keep working
+  via an index fallback (see `documentation/sheet-contract.md`); demo
+  rows with ids `demo-001`…`demo-008` in `documentation/demo-rows.tsv`.
 ### Fixed
 - F-01: removed the empty `products.json` that was treated as a successful
   empty catalog and permanently blocked the Apps Script fallback; products
