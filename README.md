@@ -15,18 +15,19 @@ Live demo / التجربة الحية: https://el3ssal.github.io/selling/
 
 - Bilingual UI with a language toggle (Arabic RTL default, English LTR) / واجهة ثنائية اللغة بمفتاح تبديل (العربي RTL افتراضيًا)
 - Products from a Google Sheet — edit the sheet, no redeploy / المنتجات من الشيت مباشرة من غير إعادة نشر
-- Search + category filter, product detail page / بحث وفلترة وصفحة تفاصيل
+- Search + category filter, product detail page with stable `?id=` links / بحث وفلترة وصفحة تفاصيل بروابط ثابتة
 - Per-product WhatsApp order link with name, price, and product URL prefilled / زر طلب واتساب لكل منتج بالنص جاهز
 - No build step, no runtime CDN, system fonts / من غير build ولا CDN وقت التشغيل، خطوط نظام
 - XSS-escaped rendering, https-only product images, fetch timeout, 15-minute cache / حماية XSS وصور https بس ومهلة جلب وكاش 15 دقيقة
 
 ## Sheet contract / عقد الشيت
 
-Create a sheet tab named exactly `products` with this header row (order can vary; extra columns are ignored — only these six fields are ever returned):
+Create a sheet tab named exactly `products` with this header row (order can vary; extra columns are ignored — only these seven fields are ever returned). Ready-to-paste demo rows: [`documentation/demo-rows.tsv`](documentation/demo-rows.tsv):
 
 | Column | Meaning |
 |---|---|
-| `title` | Product name (required; also the product-page key) |
+| `id` | Stable product id — the product-page key (`product.html?id=…`); unique, never change or reuse it (see below) |
+| `title` | Product name (required) |
 | `category` | Category label |
 | `short_description` | Card text |
 | `full_description` | Detail-page text |
@@ -46,7 +47,12 @@ Create a sheet tab named exactly `products` with this header row (order can vary
 - Products are client-rendered, so search engines do not index individual products; `robots.txt`/`sitemap.xml` cover only the two static pages.
 - Product images are hotlinked from the sheet URLs: the image host sees visitor IPs, and broken/changed links show a placeholder.
 - The Apps Script endpoint is public and read-only; anyone with the URL can read the whitelisted product fields. Do not put private data in the sheet.
-- Titles are the product key: renaming a product breaks old links, and duplicate titles open the first match.
+- The `id` column is the product key: keep it unique and stable — renaming a
+  product is safe, but changing or reusing an `id` breaks/misdirects old
+  links. Avoid purely numeric ids (they shadow legacy index links). Old
+  sheets without an `id` column still work: products fall back to their
+  row index, duplicate/missing ids fall back the same way, and old
+  `?id=<index>` and `?title=` links still open the product.
 
 ## Contributing / المساهمة
 

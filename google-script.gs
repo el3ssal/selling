@@ -43,6 +43,10 @@ function normalizeProduct_(raw) {
   var image = field('image_url');
   if (image && image.indexOf('https://') !== 0) image = ''; // https images only
   return {
+    // Stable product id from the sheet's `id` column (trimmed string; may be
+    // empty on old sheets). Uniqueness/missing-id fallback is handled by the
+    // client (docs/js/api.js normalizeProducts), so this stays a pass-through.
+    id: field('id'),
     title: field('title'),
     category: field('category'),
     short_description: field('short_description'),
