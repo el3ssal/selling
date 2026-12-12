@@ -29,6 +29,6 @@ assert.strictEqual(p.image_url, '');
 assert.strictEqual('extra' in p, false);            // whitelist only
 assert.deepStrictEqual(ctx.normalizeProduct(null).title, '');
 const wa = ctx.whatsappOrderUrl({ title: 'A & B', price: '5' }, 'en');
-assert.ok(wa.startsWith('https://wa.me/201129305366?text='));
+assert.ok(wa.startsWith('https://wa.me/201000000000?text='));
 assert.ok(decodeURIComponent(wa).includes('A & B|5|https://el3ssal.github.io/selling/product.html?title=A%20%26%20B'));
 console.log('smoke: all tests passed');
