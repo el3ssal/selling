@@ -5,6 +5,13 @@ All notable changes to this template are documented here, following
 published yet, so there are no invented version entries.
 
 ## [Unreleased]
+
+- Formatter adopted for JS/CSS: pinned Prettier 3.10.2 config
+  (`.prettierrc.json` + `.prettierignore`, code-only scope) checked
+  in CI; existing JS/CSS reformatted mechanically, no behavior change.
+- Test depth: I18N parity/language precedence and catalog cache
+  TTL/corruption + API error handling (`tests/i18n-cache.test.mjs`).
+
 ### Added
 - Stable product `id` column: product links are now `product.html?id=…`
   and survive renames/reordering. Old sheets without `id`, missing or

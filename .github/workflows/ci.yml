@@ -24,5 +24,9 @@ jobs:
           for f in docs/js/*.js scripts/*.mjs tests/*.mjs; do node --check "$f"; done
       - name: Site checks (links, meta, security invariants)
         run: node scripts/check_site.mjs
+      - name: Formatter check (Prettier, pinned)
+        run: npx --yes prettier@3.10.2 --check "**/*.{js,mjs,css}"
       - name: Smoke tests (escaping, normalization, image URLs)
         run: node tests/smoke.mjs
+      - name: I18N/cache depth tests
+        run: node tests/i18n-cache.test.mjs
