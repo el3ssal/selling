@@ -1,8 +1,10 @@
 /* sw.js — demo catalog service worker (SEL-29).
- * Cache-first app shell; only successful same-origin GET responses are
- * cached. The Apps Script endpoint is cross-origin and never cached here
- * (api.js owns its 15-minute data cache). Bump CACHE_VERSION on shell
- * changes; scripts/check_site.mjs requires this file to exist.
+ * Stale-while-revalidate app shell: cached shell paints immediately and
+ * is refreshed in the background, so a shell change without a
+ * CACHE_VERSION bump still reaches visitors on the next load. Only
+ * successful same-origin GET responses are cached. The Apps Script
+ * endpoint is cross-origin and never cached here (api.js owns its
+ * 15-minute data cache).
  */
 const CACHE_VERSION = "v1-2026-12-13";
 const CACHE_NAME = "selling-demo-" + CACHE_VERSION;
@@ -25,13 +27,16 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // endpoint/images: network
-  event.respondWith(caches.match(request, { ignoreSearch: request.mode === "navigate" }).then(async (cached) => {
-    if (cached) return cached;
-    const response = await fetch(request);
-    if (response && response.ok && (response.type === "basic" || response.type === "default")) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
-    }
-    return response;
+  const cacheKey = request.mode === "navigate" ? url.origin + url.pathname : request;
+  event.respondWith(caches.match(cacheKey).then((cached) => {
+    const network = fetch(request).then(async (response) => {
+      if (response && response.ok && (response.type === "basic" || response.type === "default")) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(cacheKey, response.clone());
+      }
+      return response;
+    });
+    event.waitUntil(network.catch(() => {}));
+    return cached || network;
   }));
 });

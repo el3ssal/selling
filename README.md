@@ -11,6 +11,8 @@
 
 Live demo / التجربة الحية: https://el3ssal.github.io/selling/
 
+![Screenshot of the live demo catalog with labelled demo products — لقطة من الكتالوج التجريبي الحي بمنتجات تجريبية مُعلَّمة](assets/screenshot.png)
+
 ## Features / المميزات
 
 - Bilingual UI with a language toggle (Arabic RTL default, English LTR) / واجهة ثنائية اللغة بمفتاح تبديل (العربي RTL افتراضيًا)
