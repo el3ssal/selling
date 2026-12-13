@@ -76,7 +76,9 @@ function safeImageUrl(value) {
   try {
     const parsed = new URL(url);
     return parsed.protocol === 'https:' ? parsed.href : '';
-  } catch { return ''; }
+  } catch {
+    return '';
+  }
 }
 
 function normalizeProduct(raw) {
@@ -102,13 +104,12 @@ function normalizeProduct(raw) {
 // - a fallback that would collide with a stable id (e.g. a numeric stable
 //   id) becomes `legacy-<index>` instead, so ids stay unique either way.
 function normalizeProducts(data) {
-  const products = (Array.isArray(data) ? data : [])
-    .map(normalizeProduct)
-    .filter((p) => p.title);
+  const products = (Array.isArray(data) ? data : []).map(normalizeProduct).filter((p) => p.title);
   const used = new Set();
   for (const product of products) {
     if (!product.id) continue;
-    if (used.has(product.id)) product.id = ''; // duplicate: fall back below
+    if (used.has(product.id))
+      product.id = ''; // duplicate: fall back below
     else used.add(product.id);
   }
   products.forEach((product, index) => {
@@ -124,8 +125,10 @@ function normalizeProducts(data) {
 }
 
 function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return String(value ?? '').replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
 }
 
 function productUrl(product) {
@@ -148,7 +151,9 @@ function loadCache() {
     if (Date.now() - entry.timestamp > CACHE_TTL) return null;
     const clean = normalizeProducts(entry.data);
     return clean.length === entry.data.length ? clean : null; // corrupt shape: refetch
-  } catch { return null; }
+  } catch {
+    return null;
+  }
 }
 
 function saveCache(products) {
